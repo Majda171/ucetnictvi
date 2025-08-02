@@ -1,0 +1,453 @@
+:root {
+    --green: #4F573F;
+    --beige: #D8AC78;
+    --rust: #A35F30;
+    --white: #ffffff;
+    --cream: #E7D9BC;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-color: var(--white);
+    color: var(--green);
+}
+main{
+    margin: 0 auto;
+}
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* Header a menu */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--green);
+    color: var(--cream);
+    font-family: var(--font-heading);
+    z-index: 1000;
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+/* Desktop menu */
+nav.desktop-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 50%;
+}
+
+nav.desktop-menu a.menu-link {
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+nav.desktop-menu a.menu-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--cream);
+    transition: width 0.3s;
+}
+
+nav.desktop-menu a.menu-link:hover::after,
+nav.desktop-menu a.menu-link:focus::after {
+    width: 100%;
+}
+
+/* Ikony sociálních sítí */
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    color: var(--cream);
+    font-size: 1.3rem;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover,
+.social-icons a:focus {
+    color: var(--beige);
+}
+
+.logo a {
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+/* Hamburger menu (mobil) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: var(--cream);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* menu mobil */
+nav.mobile-menu {
+    width: 100%;
+    text-align: center;
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--green);
+    position: fixed;
+    top: 50px;
+    right: 0;
+    left: 0;
+    padding: 20px;
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+nav.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu a {
+    text-decoration: none;
+    color: var(--cream);
+    font-family: var(--font-heading);
+}
+
+/* Hero sekce */
+.hero {
+    position: relative;
+    background: linear-gradient(to bottom, var(--green), var(--rust));
+    color: var(--cream);
+    padding: 4rem 2rem;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.hero-content {
+    max-width: 50%;
+    z-index: 2;
+}
+
+.hero-image {
+    position: absolute;
+    bottom: -20px;
+    right: 25%;
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.hero h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content ul {
+    list-style: none;
+}
+
+.qualities {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    margin-top: 20px;
+    background: var(--beige);
+    color: var(--rust);
+    padding: 0.75rem 1.5rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--rust);
+    color: var(--beige);
+}
+
+section {
+    padding: 3rem 0;
+}
+
+h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--rust);
+}
+
+/*služby*/
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.service-card {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--white);
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover,
+.service-card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.service-card .icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.service-card .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.service-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--rust);
+}
+
+.service-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--green);
+    flex-grow: 1;
+}
+
+/*kontakt*/
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input,
+textarea {
+    padding: 0.5rem;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    font-family: var(--font-body);
+}
+
+.form-success {
+    color: green;
+    font-weight: bold;
+}
+
+/*Footer*/
+footer {
+    background: var(--green);
+    color: var(--cream);
+    padding: 2rem 0 1rem;
+    font-size: 0.95rem;
+}
+
+.footer-main {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-info,
+.footer-map {
+    flex: 1 1 280px;
+    min-width: 250px;
+}
+
+.footer-info h4,
+.footer-map h4 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--cream);
+}
+
+.footer-info p,
+.footer-map p {
+    margin: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.footer-info a {
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.footer-info a:hover,
+.footer-info a:focus {
+    color: var(--beige);
+}
+
+.footer-info i,
+.footer-map i {
+    width: 1.2em;
+    text-align: center;
+}
+
+.map-embed {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    /* 16:9 ratio */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.map-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.footer-bottom {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    padding-top: 0.5rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+.footer-social p {
+  margin: 0 0 0.5rem 0;
+}
+.footer-social .social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social .social-links a {
+  font-size: 1.5rem;
+  color: var(--cream);
+  transition: color 0.25s ease;
+}
+
+.footer-social .social-links a:hover,
+.footer-social .social-links a:focus {
+  color: var(--beige);
+}
+
+/* RESPONSIVE */
+
+/* Menší než 1100px - zobraz hamburger, skryj desktop menu */
+@media (max-width: 1100px) {
+    nav.desktop-menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* Menší než 768px */
+@media (max-width: 768px) {
+    .hero-image {
+        right: 1rem;
+        max-width: 200px;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}
